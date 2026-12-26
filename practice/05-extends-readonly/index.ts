@@ -13,11 +13,13 @@ interface User {
   readonly id: number;
   name: string;
 }
-
+interface Admin extends User{
+  permissions: string[]
+}
 // Write the interface Admin here.
 
 function rename(user: User, name: string): void {
-  user.id = 99;
+  //user.id = 99;
   user.name = name;
 }
 

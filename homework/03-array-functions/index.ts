@@ -27,6 +27,27 @@ const posts: Post[] = [
 ];
 
 // your code
+function getTitles(posts: Post[]): string[] {
+  return posts.map(post => post.title);
+}
+
+function findByAuthor(posts: Post[], author: string): Post[] {
+  return posts.filter(post => post.author === author);
+}
+
+function newest(posts: Post[]): Post | undefined {
+  let latest: Post | undefined;
+
+  for (const post of posts) {
+    if (!latest || post.createdAt > latest.createdAt) {
+      latest = post;
+    }
+  }
+
+  return latest;
+}
+
+
 
 console.log(getTitles(posts).join(", "));
 console.log(findByAuthor(posts, "Ana").length);

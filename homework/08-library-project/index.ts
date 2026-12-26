@@ -26,9 +26,96 @@
 // empty
 
 // Step 1: write Status and Book here.
+type Status = "available" | "borrowed" ;
+
+interface Book{
+    id :number;
+    title :string;
+    author :string;
+    year :number;
+    status :Status;
+    borrowedBy?: string;
+} 
 
 // Steps 2 to 9: write the functions here.
+function addBook(books: Book[],title: string,author: string,year: number
+): Book[] {
+  return [...books,{
+      id: books.length + 1,
+      title,
+      author,
+      year,
+      status: "available"
+    }
+  ];
+}
+//Step 3
+function findByAuthor(books:Book[], author:string):Book[]{
+    return books.filter(book=>book.author === author)
+}
+//Step 4 findById(books, id) returns the book or undefined.
+function findById(books:Book[], id:number):Book | undefined{
+    return books.find(book=>book.id === id )
+}
+//Step 5: borrowBook(books, id, person) returns a NEW array where this book has the status "borrowed" and borrowedBy is the person. If there is no such book, or it is already borrowed, return the same array.
+function borrowBook(books:Book[], id:number, person:string):Book[]{
+    const book = findById(books, id);
+  if (!book || book.status === "borrowed") {
+    return books;
+  }
+  return books.map(book =>
+    book.id === id
+      ? { ...book, status: "borrowed", borrowedBy: person }
+      : book
+  );
 
+}
+
+
+
+// - Step 6: returnBook(books, id) returns a NEW array where this book has the status "available" and borrowedBy is undefined.
+function returnBook(books: Book[], id: number): Book[] {
+  return books.map(book =>
+    book.id === id
+      ? { ...book, status: "available", borrowedBy: undefined }
+      : book
+  );
+}
+
+//Step 7: countByStatus(books) returns an object with the number of books for every status. Use the type Record<Status, number>.
+function countByStatus(books: Book[]): Record<Status, number> {
+  const counts: Record<Status, number> = {
+    available: 0,
+    borrowed: 0
+  };
+
+  for (const book of books) {
+    counts[book.status]++;
+  }
+
+  return counts;
+}
+//Step 8: describe(book) returns a text like: Dune by Frank Herbert (1965) - available. For a borrowed book the end is: - borrowed by Ana.
+function describe(book: Book): string {
+  if (book.status === "borrowed") {
+    return `${book.title} by ${book.author} (${book.year}) - borrowed by ${book.borrowedBy ?? "unknown"}`;
+  }
+
+  return `${book.title} by ${book.author} (${book.year}) - available`;
+}
+
+//Step 9: oldest(books) returns the book with the smallest year, or undefined for an empty array.
+function oldest(books: Book[]): Book | undefined {
+  let oldestBook: Book | undefined;
+
+  for (const book of books) {
+    if (!oldestBook || book.year < oldestBook.year) {
+      oldestBook = book;
+    }
+  }
+
+  return oldestBook;
+}
 let books: Book[] = [];
 books = addBook(books, "Dune", "Frank Herbert", 1965);
 books = addBook(books, "Emma", "Jane Austen", 1815);
